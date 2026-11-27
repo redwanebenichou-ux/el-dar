@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حذاء دار الخماسة — اطلب الآن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --gold:#C99A45; --golddark:#A87F35; --brown:#21160F; --cream:#FFF8EF; --warm:#F5E7D7; --red:#DC2626; }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: 'Cairo', system-ui, sans-serif; background: var(--cream); color: var(--brown); min-height: 100vh; }
+    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(33,22,15,.08); border: 1px solid rgba(33,22,15,.1); }
+    .hero { text-align: center; padding: 24px 0; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(201,154,69,.15); color: var(--golddark); border: 1px solid rgba(201,154,69,.3); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: 28px; font-weight: 900; margin-top: 12px; line-height: 1.2; }
+    .price { font-size: 48px; font-weight: 900; color: var(--golddark); margin-top: 8px; }
+    .compare { font-size: 20px; color: rgba(33,22,15,.35); text-decoration: line-through; font-weight: 700; }
+    .discount { display: inline-block; background: var(--red); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 900; margin-top: 8px; }
+    .save { color: #059669; font-weight: 700; font-size: 13px; margin-top: 4px; }
+    .img { width: 100%; border-radius: 16px; margin-top: 16px; background: var(--warm); }
+    .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; font-size: 11px; font-weight: 700; color: rgba(33,22,15,.6); }
+    .trust span { background: rgba(255,255,255,.7); border-radius: 999px; padding: 6px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .form { margin-top: 24px; }
+    .form h3 { font-size: 18px; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: rgba(33,22,15,.6); margin-bottom: 6px; }
+    .input { width: 100%; border: 1px solid rgba(33,22,15,.15); border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s; }
+    .input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,154,69,.3); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 900; cursor: pointer; transition: transform .1s; }
+    .btn:active { transform: scale(.98); }
+    .btn-gold { background: var(--gold); color: var(--brown); box-shadow: 0 4px 12px rgba(201,154,69,.3); }
+    .btn-gold:hover { background: var(--golddark); color: #fff; }
+    .total { background: var(--warm); border: 1px solid rgba(201,154,69,.25); border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .total div { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+    .total .grand { font-size: 18px; font-weight: 900; color: var(--golddark); border-top: 1px solid rgba(33,22,15,.15); padding-top: 8px; margin-top: 8px; }
+    .free { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; border-radius: 8px; padding: 10px; font-size: 12px; font-weight: 700; text-align: center; margin-top: 8px; }
+    .footer { text-align: center; margin-top: 24px; padding: 16px; font-size: 11px; color: rgba(33,22,15,.45); }
+    .success { display: none; text-align: center; padding: 32px 20px; }
+    .success.show { display: block; }
+    .success h3 { font-size: 24px; font-weight: 900; color: var(--brown); margin-top: 12px; }
+    .success .num { font-size: 20px; font-weight: 900; color: var(--golddark); margin: 8px 0; }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2321160F' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 12px center; padding-left: 36px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">الأكثر مبيعاً</span>
+      <h1>حذاء دار الخماسة</h1>
+      <div class="price">2.500 دج</div>
+      <div class="compare">3.000 دج</div>
+      <div class="discount">خصم 17%</div>
+      <img class="img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="حذاء دار الخماسة" />
+      <div class="trust">
+        <span>🚚 توصيل 24-48 ساعة</span>
+        <span>🛡️ ضمان الجودة</span>
+        <span>📦 تغليف آمن</span>
+      </div>
+    </div>
+
+    <!-- Order Form -->
+    <div class="card form" id="order">
+      <h3>🛒 نموذج الطلب</h3>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="grid2">
+          <div class="field">
+            <label>الاسم</label>
+            <input class="input" name="firstName" required placeholder="الاسم" />
+          </div>
+          <div class="field">
+            <label>اللقب</label>
+            <input class="input" name="lastName" required placeholder="اللقب" />
+          </div>
+        </div>
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input class="input" name="phone" type="tel" required placeholder="05 XX XX XX XX" dir="ltr" />
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label>الولاية</label>
+            <select class="input" name="wilaya" id="wilaya" required onchange="updateCommunes()">
+              <option value="">اختر...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>البلدية</label>
+            <select class="input" name="commune" id="commune" required>
+              <option value="">اختر...</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>الكمية</label>
+          <input class="input" name="quantity" type="number" min="1" max="50" value="1" />
+        </div>
+        <div class="field">
+          <label>طريقة التوصيل</label>
+          <div class="grid2">
+            <button type="button" class="btn btn-gold" onclick="setMethod('home')" id="btnHome">إلى المنزل</button>
+            <button type="button" class="btn btn-ghost" onclick="setMethod('stopdesk')" id="btnStop">التوصيل إلى المكتب</button>
+          </div>
+        </div>
+        <div class="total">
+          <div><span>المنتج (1 × 2.500 دج)</span><span>2.500 دج</span></div>
+          <div><span>التوصيل</span><span id="shipFee">800 دج</span></div>
+          <div class="grand"><span>الإجمالي</span><span id="total">3.300 دج</span></div>
+        </div>
+        <div class="free" id="freeBadge" style="display:none;">🎉 توصيل مجاني إلى المكتب — بدون أي تكلفة!</div>
+        <button type="submit" class="btn btn-gold" style="margin-top:14px;">تأكيد الطلب</button>
+        <p style="text-align:center;font-size:11px;font-weight:700;color:rgba(33,22,15,.5);margin-top:8px;">الدفع عند الاستلام — تفاصيل الطلب تُأكَّد معك هاتفياً</p>
+      </form>
+    </div>
+
+    <!-- Success -->
+    <div class="card success" id="success">
+      <div style="font-size:48px;">✅</div>
+      <h3>تم استلام طلبك بنجاح!</h3>
+      <p>رقم الطلب: <span class="num" id="orderNum"></span></p>
+      <p style="font-size:13px;color:rgba(33,22,15,.6);margin-top:4px;">سنتصل بك على <span id="orderPhone" dir="ltr"></span> لتأكيد الطلب قبل الشحن.</p>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,154,69,.15);color:var(--golddark);font-weight:900;font-size:13px;border-radius:999px;padding:10px 18px;margin-top:12px;">
+        🛡️ الدفع عند الاستلام — لا تدفع شيئاً الآن
+      </div>
+    </div>
+
+    <div class="footer">
+      دار الخماسة — علامة جزائرية تجمع بين أصالة الحرفة وفخامة العصرية.
+    </div>
+  </div>
+
+  <script>
+    // Wilayas (simplified list)
+    const WILAYAS = [
+      {code:1,ar:"أدرار"},{code:2,ar:"الشلف"},{code:3,ar:"الأغواط"},{code:4,ar:"أم البواقي"},{code:5,ar:"باتنة"},
+      {code:6,ar:"بجاية"},{code:7,ar:"بسكرة"},{code:8,ar:"بشار"},{code:9,ar:"البليدة"},{code:10,ar:"البويرة"},
+      {code:11,ar:"تمنراست"},{code:12,ar:"تبسة"},{code:13,ar:"تلمسان"},{code:14,ar:"تيارت"},{code:15,ar:"تيزي وزو"},
+      {code:16,ar:"الجزائر"},{code:17,ar:"الجلفة"},{code:18,ar:"جيجل"},{code:19,ar:"سطيف"},{code:20,ar:"سعيدة"},
+      {code:21,ar:"سكيكدة"},{code:22,ar:"سيدي بلعباس"},{code:23,ar:"عنابة"},{code:24,ar:"قالمة"},{code:25,ar:"قسنطينة"},
+      {code:26,ar:"المدية"},{code:27,ar:"مستغانم"},{code:28,ar:"المسيلة"},{code:29,ar:"معسكر"},{code:30,ar:"ورقلة"},
+      {code:31,ar:"وهران"},{code:32,ar:"البيض"},{code:33,ar:"إليزي"},{code:34,ar:"برج بوعريريج"},{code:35,ar:"بومرداس"},
+      {code:36,ar:"الطارف"},{code:37,ar:"تندوف"},{code:38,ar:"تيسمسيلت"},{code:39,ar:"الوادي"},{code:40,ar:"خنشلة"},
+      {code:41,ar:"سوق أهراس"},{code:42,ar:"تيبازة"},{code:43,ar:"ميلة"},{code:44,ar:"عين الدفلة"},{code:45,ar:"النعامة"},
+      {code:46,ar:"عين تيموشنت"},{code:47,ar:"غرداية"},{code:48,ar:"غليزان"}
+    ];
+    const COMMUNES = {
+      16: ["الجزائر الوسطى","سيدي امحمد","القبة","باب الزوار","حيدرة","حسين داي","المرسى","زرالدة","الدار البيضاء","بئر مراد رايس"]
+    };
+
+    function initWilayas() {
+      const sel = document.getElementById('wilaya');
+      WILAYAS.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.code; opt.textContent = w.code + ' — ' + w.ar;
+        sel.appendChild(opt);
+      });
+    }
+    function updateCommunes() {
+      const code = +document.getElementById('wilaya').value;
+      const sel = document.getElementById('commune');
+      sel.innerHTML = '<option value="">البلدية...</option>';
+      const list = COMMUNES[code] || [];
+      list.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    }
+    let method = 'home';
+    function setMethod(m) {
+      method = m;
+      document.getElementById('btnHome').className = 'btn ' + (m==='home' ? 'btn-gold' : 'btn-ghost');
+      document.getElementById('btnStop').className = 'btn ' + (m==='stopdesk' ? 'btn-gold' : 'btn-ghost');
+      calcTotal();
+    }
+    function calcTotal() {
+      const qty = +document.querySelector('[name=quantity]').value || 1;
+      const price = 2500;
+      const ship = method === 'home' ? 800 : 0; // free stop-desk
+      const subtotal = price * qty;
+      const total = subtotal + ship;
+      document.getElementById('shipFee').textContent = (ship===0 ? 'مجاني' : ship.toLocaleString('ar-DZ') + ' دج');
+      document.getElementById('total').textContent = total.toLocaleString('ar-DZ') + ' دج';
+      document.querySelector('.total div:first-child span:last-child').textContent = subtotal.toLocaleString('ar-DZ') + ' دج';
+      document.querySelector('.total div:first-child span:first-child').textContent = 'المنتج (' + qty + ' × 2.500 دج)';
+      document.getElementById('freeBadge').style.display = (method==='stopdesk') ? 'block' : 'none';
+    }
+    document.querySelector('[name=quantity]').addEventListener('input', calcTotal);
+    document.getElementById('wilaya').addEventListener('change', calcTotal);
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        firstName: form.firstName.value,
+        lastName: form.lastName.value,
+        phone: form.phone.value,
+        wilayaCode: +form.wilaya.value,
+        commune: form.commune.value,
+        quantity: +form.quantity.value,
+        method: method
+      };
+      // Demo: show success (replace with real API call)
+      document.getElementById('order').style.display = 'none';
+      document.getElementById('success').classList.add('show');
+      document.getElementById('orderNum').textContent = 'DEK-' + Math.floor(Math.random()*9000+1000);
+      document.getElementById('orderPhone').textContent = data.phone;
+      // In production, POST to your backend:
+      // fetch('/api/orders', { method:'POST', body: JSON.stringify(data) })
+    }
+
+    initWilayas();
+    calcTotal();
+  </script>
+</body>
+</html>
