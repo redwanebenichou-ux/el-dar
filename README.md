@@ -6,8 +6,8 @@
 
 - **Next.js 14** (App Router) + React 18 + TypeScript
 - **Tailwind CSS** — هوية بصرية: بني داكن `#21160F`، ذهبي `#C99A45`، ذهبي فاتح `#E7BD75`، بيج دافئ `#F5E7D7`، كريمي `#FFF8EF` — عربي RTL كامل
-- **Supabase** — التخزين الدائم للإنتاج عبر جدول `store_state` (JSONB) وStorage للصور عند ضبط متغيرات البيئة.
-- طبقة JSON محلية للتطوير فقط؛ نظام ملفات Vercel غير دائم.
+- **Supabase** — جاهز للربط (schema كامل في `db/migrations/`)
+- طبقة بيانات محلية JSON (`lib/db/store.ts`) تعمل فوراً بدون قاعدة بيانات — **تُستبدل بـ Supabase لاحقاً بنفس واجهة الخدمات**
 
 ## التشغيل السريع
 
@@ -17,7 +17,7 @@ cp .env.example .env.local   # عدّل ADMIN_EMAIL / ADMIN_PASSWORD / SESSION_S
 npm run dev                  # http://localhost:3000
 ```
 
-- الإدارة فقط: `/admin` — يجب ضبط `ADMIN_EMAIL` و`ADMIN_PASSWORD` و`SESSION_SECRET` في البيئة؛ لا تعتمد على القيم الافتراضية داخل الكود.
+- الإدارة فقط: `/admin` — الدخول الافتراضي `admin@darelkhamsa.dz` / `admin123` (**غيّرها قبل النشر!**)
 - صفحات المنتجات للزبائن: `/p/[slug]` — الزبون يصل مباشرة من إعلان فيسبوك/إنستغرام
 - لا توجد واجهة تصفح عامة — الصفحة الرئيسية `/` تُحوّل إلى تسجيل الدخول
 
@@ -42,4 +42,12 @@ npm run dev                  # http://localhost:3000
 
 ## النشر على Vercel
 
-راجع [DEPLOYMENT.md](./DEPLOYMENT.md) لخطوات النشر الصحيحة وربط Supabase. ملاحظة: البيانات المحلية والصور لا تنتقل تلقائياً، ولا ترفع ملفات البيئة أو قاعدة البيانات إلى GitHub.
+1. ارفع المستودع إلى GitHub ثم "Import Project" في Vercel
+2. أضف متغيرات البيئة من `.env.example`
+3. ملاحظة: تخزين JSON و `public/uploads` مؤقت على Vercel — عند ربط Supabase تنتقل البيانات والصور إلى Supabase (Storage) نهائياً
+
+## ربط Supabase لاحقاً
+
+- نفّذ `db/migrations/0001_init.sql` في مشروع Supabase
+- استبدل `lib/db/store.ts` وطبقة الخدمات باستعلامات Supabase — الواجهة (types + actions) لن تتغير
+- الصور تنتقل إلى Supabase Storage عبر تعديل `uploadFile` في `lib/actions.ts`

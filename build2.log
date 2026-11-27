@@ -1,0 +1,22 @@
+
+> dar-el-khamasa@1.0.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+Failed to compile.
+
+./middleware.ts:7:14
+Type error: Type 'Uint8Array<ArrayBuffer>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+
+[0m [90m  5 |[39m   [36mconst[39m key [33m=[39m [36mawait[39m crypto[33m.[39msubtle[33m.[39mimportKey([32m"raw"[39m[33m,[39m enc[33m.[39mencode(secret)[33m,[39m { name[33m:[39m [32m"HMAC"[39m[33m,[39m hash[33m:[39m [32m"SHA-256"[39m }[33m,[39m [36mfalse[39m[33m,[39m [[32m"sign"[39m])[33m;[39m[0m
+[0m [90m  6 |[39m   [36mconst[39m sig [33m=[39m [36mawait[39m crypto[33m.[39msubtle[33m.[39msign([32m"HMAC"[39m[33m,[39m key[33m,[39m enc[33m.[39mencode(payload))[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  7 |[39m   [36mreturn[39m [[33m...[39m[36mnew[39m [33mUint8Array[39m(sig)][33m.[39mmap((b) [33m=>[39m b[33m.[39mtoString([35m16[39m)[33m.[39mpadStart([35m2[39m[33m,[39m [32m"0"[39m))[33m.[39mjoin([32m""[39m)[33m;[39m[0m
+[0m [90m    |[39m              [31m[1m^[22m[39m[0m
+[0m [90m  8 |[39m }[0m
+[0m [90m  9 |[39m[0m
+[0m [90m 10 |[39m [36masync[39m [36mfunction[39m valid(token[33m:[39m string [33m|[39m undefined) {[0m
+Next.js build worker exited with code: 1 and signal: null

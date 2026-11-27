@@ -1,0 +1,49 @@
+
+> dar-el-khamasa@1.0.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/18) ...
+   Generating static pages (4/18) 
+   Generating static pages (8/18) 
+   Generating static pages (13/18) 
+ ✓ Generating static pages (18/18)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    178 B          96.1 kB
+├ ○ /_not-found                          138 B          87.4 kB
+├ ƒ /admin                               2.72 kB         103 kB
+├ ƒ /admin/analytics                     5.81 kB        93.1 kB
+├ ƒ /admin/builder/[id]                  28.7 kB         125 kB
+├ ƒ /admin/customers                     2.36 kB         102 kB
+├ ƒ /admin/expenses                      6.23 kB        93.5 kB
+├ ƒ /admin/inventory                     6.58 kB        93.8 kB
+├ ○ /admin/login                         4.12 kB        91.4 kB
+├ ƒ /admin/marketing                     3.91 kB        91.2 kB
+├ ƒ /admin/offers                        6.37 kB        93.6 kB
+├ ƒ /admin/orders                        2.28 kB         102 kB
+├ ƒ /admin/orders/[id]                   5.11 kB         105 kB
+├ ƒ /admin/pages                         2.68 kB         103 kB
+├ ƒ /admin/products                      4.32 kB        96.2 kB
+├ ƒ /admin/settings                      6.31 kB        93.6 kB
+├ ƒ /admin/shipping                      4.61 kB         120 kB
+├ ƒ /api/debug-session                   0 B                0 B
+└ ƒ /p/[slug]                            3.94 kB         118 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/117-b36e38f76ba83d9e.js       31.7 kB
+  ├ chunks/fd9d1056-2f3e1cd0e88dc415.js  53.6 kB
+  └ other shared chunks (total)          1.89 kB
+
+
+ƒ Middleware                             26.9 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

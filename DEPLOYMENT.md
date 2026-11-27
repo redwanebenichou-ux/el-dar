@@ -1,71 +1,61 @@
-# نشر دار الخماسة — GitHub + Vercel + Supabase
+# 🚀 نشر دار الخماسة على الإنترنت (GitHub + Vercel + Supabase)
 
-## مهم قبل النشر
+## ⚠️ قبل النشر — 준비 واحد إلزامي
 
-- لا ترفع `.env.local` أو `.data/db.json` أو مجلد `.git` القديم.
-- لا ترفع `node_modules` أو `.next` أو ملفات السجل.
-- `.data/db.json` قد يحتوي بيانات زبائن وطلبات وتوكنات؛ احتفظ به محلياً كنسخة احتياطية.
-- هذه النسخة تحتوي ملف `.env.example` بقيم توضيحية فقط. ضع القيم الحقيقية في Vercel Environment Variables.
-- لا تدفع المستودع القديم إلى GitHub: تاريخ Git السابق احتوى ملف `.env.example` ببيانات دخول. أنشئ مستودعاً جديداً من هذه النسخة النظيفة.
+المشروع يحتاج **Supabase فعّالاً** قبل النشر على Vercel، لأن Vercel لا يحتفظ بالملفات بين النسخ.
 
-## 1) تجهيز Supabase
-
-في Supabase افتح مشروعك ثم **SQL Editor → New query**، وشغّل:
+### الخطوة 1 — Supabase: منح صلاحية الكتابة (30 ثانية)
+افتح [SQL Editor](https://supabase.com/dashboard/project/avggfsffansngdidgzoh/sql/new) والصق وشغّل:
 
 ```sql
-create table if not exists public.store_state (
-  id text primary key,
-  data jsonb not null,
-  updated_at timestamptz default now()
-);
-
-alter table public.store_state enable row level security;
-grant all on table public.store_state to service_role;
+grant all on public.store_state to service_role;
 ```
 
-الكود يستخدم جدول `store_state` لتخزين حالة المتجر كوثيقة JSONB. لا تشغّل `0001_init.sql` لهذا المسار؛ فهو مخطط علائقي منفصل لا تستخدمه طبقة التخزين الحالية.
+(الجدول موجود بالفعل — فقط الصلاحية كانت مرفوضة. بعد هذا الأمر يعمل الحفظ على السحابة.)
 
-يُنشئ التطبيق حاوية Supabase Storage باسم `product-images` عند أول رفع صورة، باستخدام المفتاح السري من الخادم.
+### الخطوة 2 — GitHub
+1. سجّل دخولك على github.com → New repository → اسم: `dar-el-khamasa` → **Private** → Create
+2. في مشروعك المحلي نفّذ (استبدل USERNAME باسمك):
 
-## 2) متغيرات Vercel
+```bash
+git remote add origin https://github.com/USERNAME/dar-el-khamasa.git
+git push -u origin main
+```
 
-أضف هذه المتغيرات في **Vercel → Project → Settings → Environment Variables** (لـ Production، وأيضاً Preview إذا أردت):
+## 🌐 النشر على Vercel
 
-| المتغير | القيمة |
+1. سجّل دخولك على [vercel.com](https://vercel.com/new) → **Add New Project** → Import `USERNAME/dar-el-khamasa`
+2. Framework: **Next.js** (يُكتشف تلقائياً) → Deploy
+3. بعد أول نشر، اذهب إلى **Settings → Environment Variables** وضع هذه القيم (من ملف `.env.local` لديك — أو أنشئها):
+
+| المفتاح | القيمة |
 |---|---|
-| `ADMIN_EMAIL` | بريد الإدارة الذي تختاره |
-| `ADMIN_PASSWORD` | كلمة مرور قوية وفريدة |
-| `SESSION_SECRET` | قيمة عشوائية طويلة لا تقل عن 32 حرفاً |
-| `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | مفتاح Supabase السري للخادم فقط؛ لا تضف `NEXT_PUBLIC_` |
-| `NEXT_PUBLIC_SITE_URL` | رابط الموقع النهائي على Vercel |
-| `DHD_API_BASE_URL` | `https://api.dhd.dz` إذا كان هذا هو عنوان API المعتمد لحسابك |
-| `DHD_API_TOKEN` | توكن DHD؛ اتركه فارغاً إلى حين التحقق من وثائق DHD |
-| `DHD_SANDBOX` | `true` للاختبار أو `false` للإنتاج بعد التحقق |
+| `ADMIN_EMAIL` | بريد entering الإدارة |
+| `ADMIN_PASSWORD` | كلمة مرور قوية جديدة |
+| `SESSION_SECRET` | أي نص عشوائي طويل ≥ 32 حرفاً |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://avggfsffansngdidgzoh.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `sb_publishable_...` (موجود في .env.local) |
+| `SUPABASE_SERVICE_ROLE_KEY` | `sb_secret_...` (موجود في .env.local) |
+| `DHD_API_TOKEN` | توكن DHD الخاص بك |
+| `DHD_API_BASE_URL` | `https://api.dhd.dz` (افتراضي — Ewc) |
+| `NEXT_PUBLIC_SITE_URL` | رابط Vercel النهائي (مثال: `https://dar-el-khamasa.vercel.app`) — needed for OG share cards |
 
-الكود الحالي لا يستخدم `NEXT_PUBLIC_SUPABASE_ANON_KEY`، لذلك لا يلزم إضافته لهذا المسار.
+4. أعد النشر (Redeploy) بعد إضافة المتغيرات
+5. set `NEXT_PUBLIC_SITE_URL` to the final Vercel URL and redeploy once more (لبطاقات المشاركة)
 
-## 3) البيانات الحالية والصور
+## ✅ التحقق بعد النشر
 
-**البيانات المحلية لا تنتقل تلقائياً إلى Supabase.** عند تشغيل نسخة Vercel بدون صف `current` في `store_state`، قد يبدأ التطبيق ببيانات افتراضية. قبل فتح المتجر للزبائن، تأكد من ترحيل قاعدة البيانات المحلية المطلوبة إلى صف `id = current` في Supabase، ومن نقل أي ملفات صور محلية مستخدمة إلى Storage. لا ترفع ملف `.data/db.json` إلى GitHub.
+- [ ] `https://YOUR-APP.vercel.app/p/abaya` تعمل وتظهر المنتج
+- [ ] طلب جديد من الصفحة يظهر في `/admin/orders` فوراً
+- [ ] الصور المرفوعة من الإدارة تظهر (تذهب Supabase Storage تلقائياً)
+- [ ] تسجيل الدخول للإدارة يعمل بكلمة المرور الجديدة
+- [ ] زر "إرسال إلى DHD" ينشئ شحنة حقيقية
 
-## 4) GitHub Desktop (بدون أوامر Terminal)
+## 🔁 تحديثات مستقبلية
 
-1. فك ضغط `Khamasa_GitHub_Ready.zip` في مجلد جديد.
-2. افتح GitHub Desktop.
-3. اختر **File → Add Local Repository** وحدد المجلد الجديد. إذا طلب إنشاء مستودع، وافق على إنشاء مستودع جديد في هذا المجلد.
-4. اكتب رسالة Commit مثل `Prepare Dar El Khamasa for deployment` ثم **Commit to main**.
-5. اختر **Publish repository**، وفعّل **Keep this code private**، ثم انشره.
+أي تعديل في الكود → `git add -A && git commit -m "..." && git push` → Vercel ينشر تلقائياً (Auto-deploy).
 
-## 5) Vercel
+## 🧯 في حال tavern
 
-1. افتح Vercel واختر **Add New → Project**.
-2. استورد المستودع الجديد من GitHub.
-3. اترك Framework على **Next.js** وأمر البناء الافتراضي `npm run build`.
-4. أضف متغيرات البيئة المذكورة أعلاه قبل النشر.
-5. اضغط **Deploy**، ثم اختبر تسجيل دخول الإدارة وصفحة المنتج وإنشاء طلب تجريبي.
-6. لا ترسل طلباً حقيقياً إلى DHD قبل التأكد من وضع Sandbox وإعدادات API.
-
-## 6) تحديث الموقع
-
-بعد تعديل الملفات، افتح GitHub Desktop، أنشئ Commit ثم **Push origin**. سيبدأ Vercel نشر تحديث جديد تلقائياً.
+- إذا ظهرت أخطاء 500: اقرأ **Vercel → Deployments → Logs**
+- تأكد أن `SUPABASE_SERVICE_ROLE_KEY` موجود في Vercel (بدونه يعمل النظام محلياً فقط وتضيع البيانات بين النسخ)

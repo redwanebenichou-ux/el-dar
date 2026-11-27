@@ -1,0 +1,32 @@
+
+> dar-el-khamasa@1.0.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/17) ...
+   Generating static pages (4/17) 
+ ⨯ useSearchParams() should be wrapped in a suspense boundary at page "/admin/login". Read more: https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout
+    at a (C:\Users\DATA NET\Desktop\Khamasa\.next\server\chunks\749.js:1:11188)
+    at c (C:\Users\DATA NET\Desktop\Khamasa\.next\server\chunks\749.js:1:22124)
+    at u (C:\Users\DATA NET\Desktop\Khamasa\.next\server\app\admin\(auth)\login\page.js:1:2283)
+    at nj (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:46252)
+    at nM (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:47572)
+    at nL (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:64547)
+    at nI (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:47011)
+    at nM (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:47718)
+    at nM (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:61547)
+    at nL (C:\Users\DATA NET\Desktop\Khamasa\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:64547)
+
+Error occurred prerendering page "/admin/login". Read more: https://nextjs.org/docs/messages/prerender-error
+
+   Generating static pages (8/17) 
+   Generating static pages (12/17) 
+ ✓ Generating static pages (17/17)
+
+> Export encountered errors on following paths:
+	/admin/(auth)/login/page: /admin/login
